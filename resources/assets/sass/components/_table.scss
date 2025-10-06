@@ -1,0 +1,41 @@
+@use "../helpers" as *;
+
+.table{
+    :not(:first-child){
+        border-top: none !important;
+    }
+    tr{
+        vertical-align: middle;
+    }
+    th, td, tr{
+        border: 1px dotted var(--light-color);
+        color: var(--black-color);
+        .photo{
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+        }
+        .form-control{
+            border: none;
+        }
+    }
+    &.table-hover{
+        tr{
+            &:hover{
+                th,td{
+                    background-color: var(--bg-color);
+                    color: var(--black-color);
+                }
+            }
+        }
+    }
+    &:not(.table-bordered){
+        tr, th{
+            border-top: none;
+        }
+        td, tr, th{
+            border-left: none;
+            border-right: none;
+        }
+    }
+}
